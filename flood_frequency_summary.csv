@@ -1,0 +1,10 @@
+metric,label,value
+events_mapped,Flood events mapped,12
+frequent_threshold,Events needed to count as frequently flooded,3
+study_area_km2,Study area (km²),549.8534902863265
+flooded_any_km2,Land flooded at least once (km²),21.057780448640713
+flooded_frequent_km2,Land flooded in 3 or more events (km²),7.314524718146829
+flooded_half_km2,Land flooded in at least half of the events (km²),2.5197293114997414
+frequent_builtup_km2,Built-up land flooded in 3 or more events (km²),0.06587888146972656
+people_any,People living on land flooded at least once,70987.0
+people_frequent,People living on land flooded in 3 or more events,11862.0

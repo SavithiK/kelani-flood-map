@@ -1,0 +1,153 @@
+{
+  "_readme": "Edit this file to match your team's events. 'period' is the text shown on the site; 'start' and 'end' (YYYY-MM-DD) are used for sorting. map_mode: 'images' shows the preloaded flood map images from maps_folder (data/floods) (fast, made with gee/export_maps.js); 'app' shows the live Earth Engine App from gee_app_url instead.",
+  "map_mode": "images",
+  "maps_folder": "data/floods",
+  "gee_app_url": "https://testproject01-514707.projects.earthengine.app/view/test5",
+  "frequency_file": "data/floods/frequency.geojson",
+  "events": [
+    {
+      "id": "2008-04",
+      "name": "April 2008 flood",
+      "period": "April 2008",
+      "start": "2008-04-01",
+      "end": "2008-04-30",
+      "severity": "Minor",
+      "summary": "The first of three floods in 2008. The Nagalagam Street gauge reached 1.75 m on 29 April.",
+      "area_km2": null,
+      "file": "data/floods/2008-04.geojson",
+      "source": "https://isap.iges.or.jp/2012/en/pdf/poster/2_Niroshinie.pdf"
+    },
+    {
+      "id": "2008-05",
+      "name": "May–June 2008 flood",
+      "period": "May–June 2008",
+      "start": "2008-05-01",
+      "end": "2008-06-30",
+      "severity": "Minor",
+      "summary": "A second 2008 flood around 30 May to 1 June. The Nagalagam Street gauge reached 1.80 m on 1 June.",
+      "area_km2": null,
+      "file": "data/floods/2008-05.geojson",
+      "source": "https://dl-iesl.nsf.gov.lk/bitstreams/84121854-6bdf-46a1-a069-f49acd65da6c/download"
+    },
+    {
+      "id": "2010-05",
+      "name": "May 2010 flood",
+      "period": "May 2010",
+      "start": "2010-05-01",
+      "end": "2010-05-31",
+      "severity": "Minor",
+      "summary": "Heavy rain from 14 May flooded large parts of Colombo and Gampaha districts, including areas along the Kelani at Kelaniya, Biyagama and Kolonnawa.",
+      "area_km2": null,
+      "file": "data/floods/2010-05.geojson",
+      "source": "https://sentinel-asia.org/EO/2010/article20100514LK.html"
+    },
+    {
+      "id": "2010-11",
+      "name": "November 2010 flood",
+      "period": "November 2010",
+      "start": "2010-11-01",
+      "end": "2010-11-30",
+      "severity": "Minor",
+      "summary": "Minor flood detected in our satellite analysis.",
+      "area_km2": null,
+      "file": "data/floods/2010-11.geojson",
+      "source": ""
+    },
+    {
+      "id": "2016-05",
+      "name": "May 2016 flood",
+      "period": "May 2016",
+      "start": "2016-05-01",
+      "end": "2016-05-31",
+      "severity": "Major",
+      "summary": "The worst Kelani flood since 1989. About 350 mm of rain fell on the basin on 15–17 May, and the Nagalagam Street gauge reached 7.65 ft on 19 May.",
+      "area_km2": null,
+      "file": "data/floods/2016-05.geojson",
+      "source": "https://reliefweb.int/map/sri-lanka/sri-lanka-mapping-flood-extent-kelani-ganga-river-basin-and-its-surrounding-using"
+    },
+    {
+      "id": "2017-05",
+      "name": "May 2017 flood",
+      "period": "May 2017",
+      "start": "2017-05-01",
+      "end": "2017-05-31",
+      "severity": "Major",
+      "summary": "Southwest monsoon rain, then the system that became Cyclone Mora. The river overflowed on 19 May and again on 27 May, and evacuation orders were issued along it.",
+      "area_km2": null,
+      "file": "data/floods/2017-05.geojson",
+      "source": "https://en.wikipedia.org/wiki/2017_Sri_Lanka_floods"
+    },
+    {
+      "id": "2018-05",
+      "name": "May–June 2018 flood",
+      "period": "May–June 2018",
+      "start": "2018-05-01",
+      "end": "2018-06-30",
+      "severity": "Minor",
+      "summary": "Southwest monsoon floods. The river neared spill level on 20 May, and low-lying parts of Kaduwela and Biyagama went under water.",
+      "area_km2": null,
+      "file": "data/floods/2018-05.geojson",
+      "source": "https://en.wikipedia.org/wiki/2018_Sri_Lankan_southwest_monsoon_floods"
+    },
+    {
+      "id": "2023-10",
+      "name": "October–November 2023 flood",
+      "period": "October–November 2023",
+      "start": "2023-10-01",
+      "end": "2023-11-30",
+      "severity": "Minor",
+      "summary": "Minor flood detected in our satellite analysis.",
+      "area_km2": null,
+      "file": "data/floods/2023-10.geojson",
+      "source": ""
+    },
+    {
+      "id": "2024-05",
+      "name": "May 2024 flood",
+      "period": "May 2024",
+      "start": "2024-05-01",
+      "end": "2024-05-31",
+      "severity": "Minor",
+      "summary": "Heavy southwest monsoon rain from mid-May. The Kelani later overflowed in Colombo in early June.",
+      "area_km2": null,
+      "file": "data/floods/2024-05.geojson",
+      "source": "https://www.adrc.asia/view_disaster_en.php?KEY=2685"
+    },
+    {
+      "id": "2025-11",
+      "name": "Cyclone Ditwah flood",
+      "period": "November–December 2025",
+      "start": "2025-11-01",
+      "end": "2025-12-31",
+      "severity": "Major",
+      "summary": "The highest Kelani level in recent history: Nagalagam Street reached about 8.4 ft on 1 December, and Hanwella was above major flood level.",
+      "area_km2": null,
+      "file": "data/floods/2025-11.geojson",
+      "source": "https://adaderana.lk/news/115404"
+    },
+    {
+      "id": "2026-08",
+      "name": "August 2026 flood",
+      "period": "August 2026",
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "severity": "Minor",
+      "summary": "Minor flood detected in our satellite analysis.",
+      "area_km2": null,
+      "file": "data/floods/2026-08.geojson",
+      "source": ""
+    },
+    {
+      "id": "2026-10",
+      "name": "October–November 2026 flood",
+      "period": "October–November 2026",
+      "start": "2026-10-01",
+      "end": "2026-11-30",
+      "severity": "Minor",
+      "summary": "Minor flood detected in our satellite analysis.",
+      "area_km2": null,
+      "file": "data/floods/2026-10.geojson",
+      "source": ""
+    }
+  ]
+}
