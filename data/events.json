@@ -2,7 +2,7 @@
   "_readme": "Edit this file to match your team's events. 'period' is the text shown on the site; 'start' and 'end' (YYYY-MM-DD) are used for sorting. map_mode: 'images' shows the preloaded flood map images from maps_folder (data/floods) (fast, made with gee/export_maps.js); 'app' shows the live Earth Engine App from gee_app_url instead.",
   "map_mode": "images",
   "maps_folder": "data/floods",
-  "gee_app_url": "https://testproject01-514707.projects.earthengine.app/view/test5",
+  "gee_app_url": "https://testproject01-514707.projects.earthengine.app/view/kelani-flood-map",
   "frequency_file": "data/floods/frequency.geojson",
   "events": [
     {
