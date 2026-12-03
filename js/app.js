@@ -307,13 +307,13 @@
     // Map with a quiet base map so the blue stands out
     map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.5, minZoom: 10, maxZoom: 17 });
     map.fitBounds(STUDY_AREA, { padding: [6, 6] });
+    var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
+    }).addTo(map); 
     var light = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       maxZoom: 19, subdomains: 'abcd',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     });
-    var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
-    }).addTo(map);
     L.control.layers({ 'Satellite': satellite, 'Light map': light}, null, { position: 'topright' }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     map.on('click', function () { map.scrollWheelZoom.enable(); });
