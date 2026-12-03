@@ -300,3 +300,21 @@ main { position: relative; isolation: isolate; }
   .im-ticks span:nth-child(even) { display: none; }
   .im-btn.im-play { min-width: 0; }
 }
+
+/* ---------- Side-by-side offline map comparison ---------- */
+.compare-count { margin: 0 0 18px; color: var(--earth); font-size: 14px; }
+.compare-events { display: grid; gap: 24px; }
+.compare-event { overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.compare-event-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 18px 20px 12px; }
+.compare-event-head h2 { font-size: 23px; }
+.compare-event-head p { margin: 5px 0 0; color: var(--earth); font-size: 14px; }
+.compare-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 20px; }
+.compare-panel h3 { margin: 0 0 8px; font: 700 15px var(--text); color: var(--forest-text); }
+.compare-map { position: relative; height: 300px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.compare-links { display: flex; flex-wrap: wrap; gap: 18px; padding: 13px 20px 18px; }
+.compare-links a { font-size: 14px; font-weight: 700; }
+.compare-provisional { margin: -4px 20px 18px; padding: 10px 12px; border-left: 3px solid var(--earth); background: var(--paper); color: var(--earth); font-size: 13px; }
+@media (max-width: 820px) {
+  .compare-pair { grid-template-columns: 1fr; }
+  .compare-map { height: 280px; }
+}

@@ -38,6 +38,7 @@ var RADAR_THRESHOLD = -16;   // dB; radar pixels darker than this are water
 var MNDWI_THRESHOLD = 0;     // Landsat water index above this is water
 var MAX_SLOPE = 5;           // degrees; floods don't sit on steep slopes
 var MIN_PIXELS = 8;          // remove specks smaller than 8 pixels (about 0.3 ha)
+var MAX_CONNECTIVITY_DISTANCE = 50000; // metres; greater than the study area's diagonal
 var PROJ = ee.Projection('EPSG:32644').atScale(20);  // work at 20 m everywhere
 
 // ---------- 3. Flood detection (same as flood_analysis.js) ----------
@@ -75,26 +76,34 @@ function landsatCol(start, end) {
 
 // Returns an image with two bands:
 //   flood: 1 = flooded during the event, 0 = not flooded
-//   seen:  1 = the satellite had a clear view of this pixel during the event
+//   seen:  1 = both the before and during composites have a clear observation
 function floodImage(ev) {
-  var waterBefore, waterDuring, seen;
+  var waterBefore, waterDuring, seenBefore, seenDuring;
   if (ev.sensor === 'landsat') {
     var lb = nonEmpty(landsatCol(ev.before[0], ev.before[1]), 'mndwi').median();
     var ld = nonEmpty(landsatCol(ev.during[0], ev.during[1]), 'mndwi').max();   // wettest view
+    seenBefore = lb.mask().unmask(0).gt(0);
+    seenDuring = ld.mask().unmask(0).gt(0);
     waterBefore = lb.gt(MNDWI_THRESHOLD).unmask(0);
     waterDuring = ld.gt(MNDWI_THRESHOLD).unmask(0);
-    seen = ld.mask().gt(0);
   } else {
     var rb = nonEmpty(radarCol(ev.before[0], ev.before[1]), 'VV').median();
     var rd = nonEmpty(radarCol(ev.during[0], ev.during[1]), 'VV').min();       // darkest = widest flood
+    seenBefore = rb.mask().unmask(0).gt(0);
+    seenDuring = rd.mask().unmask(0).gt(0);
     waterBefore = rb.lt(RADAR_THRESHOLD).unmask(0);
     waterDuring = rd.lt(RADAR_THRESHOLD).unmask(0);
-    seen = rd.mask().gt(0);
   }
-  var raw = waterDuring.and(waterBefore.not()).and(permanentWater.not()).and(flat)
+  var seen = seenBefore.and(seenDuring);
+  var raw = waterDuring.and(waterBefore.not()).and(seen)
+    .and(permanentWater.not()).and(flat)
     .reproject(PROJ).selfMask();
-  var big = raw.connectedPixelCount(25, true).gte(MIN_PIXELS);
-  var flood = raw.updateMask(big).unmask(0).rename('flood').toByte();
+  var traversable = raw.unmask(0).or(permanentWater).reproject(PROJ);
+  var cost = ee.Image.constant(1).reproject(PROJ).updateMask(traversable);
+  var connected = cost.cumulativeCost(permanentWater.reproject(PROJ), MAX_CONNECTIVITY_DISTANCE, true).mask();
+  var connectedFlood = raw.updateMask(connected);
+  var big = connectedFlood.connectedPixelCount(25, true).gte(MIN_PIXELS);
+  var flood = connectedFlood.updateMask(big).unmask(0).rename('flood').toByte();
   return flood.addBands(seen.rename('seen').toByte()).clip(aoi);
 }
 

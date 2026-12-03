@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live connectivity test: Kelani Flood Map</title>
+<meta name="description" content="Inspect the live Earth Engine flood map and its May 2010 result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">kelani<small>flood map</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="map.html" aria-current="page">Map</a>
+      <a href="events.html">Events</a>
+      <a href="trends.html">Trends</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="method.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<section class="hero small">
+  <img class="hero-art" src="img/hero-small.webp" alt="">
+  <div class="wrap">
+    <span class="dash"></span>
+    <h1>Live flood-connectivity test</h1>
+    <p>Inspect the published Earth Engine result without replacing the website’s static flood map.</p>
+  </div>
+</section>
+<main>
+<section class="block">
+  <div class="wrap">
+    <h2>Check May 2010</h2>
+    <p>In the app, set “Event number” to <b>3</b> for May 2010 and wait for the flooded-area calculation to finish.</p>
+    <p id="connectivity-test-status" class="app-note" role="status">Loading the Earth Engine App link…</p>
+    <p><a id="connectivity-test-open" class="pill-btn ghost" href="#" target="_blank" rel="noopener" hidden>Open the Earth Engine App in a new tab <span class="plus">↗</span></a></p>
+    <div class="app-frame-wrap">
+      <iframe id="connectivity-test-app" title="Live Kelani River flood map" loading="lazy" allow="fullscreen" hidden></iframe>
+    </div>
+    <p class="app-note">This published App shows the final detected flood layer and area only. It does not show raw candidates or pixels rejected by the connectivity filter, so a zero area cannot distinguish “no candidates detected” from “candidates filtered out.”</p>
+    <p id="data-status" class="data-status" hidden></p>
+    <div class="next"><a class="pill-btn ghost" href="map.html">Back to the website flood map <span class="plus">→</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">kelani<small>flood map</small></a>
+      <p>Kelani Flood Map · 2026</p>
+      <p>Flood areas are estimates from satellite images. In an emergency, follow the Disaster Management Centre (hotline 117).</p>
+    </div>
+    <nav><a href="index.html">Home</a> <a href="map.html">Map</a> <a href="events.html">Events</a> <a href="trends.html">Trends</a> <a href="analysis.html">Analysis</a> <a href="method.html">Method</a> <a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

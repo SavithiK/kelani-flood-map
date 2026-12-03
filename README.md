@@ -4,12 +4,14 @@ An interactive website showing Kelani River floods mapped from satellite images 
 
 ## What's in the folder
 
-The site has seven pages that share one stylesheet and one script.
+The site has nine pages that share one stylesheet and one script.
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home: introduction, illustrated study-area map, key numbers, links to the other pages |
 | `map.html` | The slider flood map |
+| `compare.html` | Side-by-side comparison of the published and cleaned maps for every flood event |
+| `connectivity-test.html` | A live Earth Engine App page for checking the current flood result |
 | `events.html` | Timeline of flood events, with a Major/Minor filter |
 | `trends.html` | Flooded area per event, flood impact table, river gauge levels |
 | `analysis.html` | Which areas are most likely to flood |
@@ -20,10 +22,12 @@ The site has seven pages that share one stylesheet and one script.
 | `js/app.js` | Interactivity, charts and tables. You normally don't need to edit it |
 | `data/events.json` | The list of flood events, the map settings and the link to your Earth Engine App |
 | `data/*.csv` | Results from the analysis script (you add these) |
-| `data/floods/` | The flood map images for the slider map (you add these) |
+| `data/floods/` | Original flood map images exported from Earth Engine |
+| `data/floods-connected/` | Cleaned offline map images shown by the slider |
 | `gee/export_maps.js` | Earth Engine script that makes the flood map images for the slider map |
 | `gee/flood_app.js` | Earth Engine App: slider through events, flooded land in blue |
 | `gee/flood_analysis.js` | Earth Engine analysis: km² per event, people and buildings affected, flood-prone areas |
+| `tools/clean_flood_maps.py` | Builds cleaned offline images from the Earth Engine exports |
 
 ## 1. Make the flood map images (the fast slider map)
 
@@ -33,10 +37,17 @@ The map page shows one image per flood, which is preloaded so the slider is inst
 2. The Console lists one blue link per image. Click each link; the image opens in a new tab.
 3. Save it (Cmd+S) into the website's `data/floods/` folder with the exact name shown in the link, for example `2016-05.png`.
 4. Repeat for every link: one image per event, plus `river.png`, `frequency.png` and `frequency_values.png`.
+5. Install the cleanup script's dependencies with `python -m pip install -r tools\requirements.txt`, then run `python tools\clean_flood_maps.py` from the website folder. This creates the offline display images in `data/floods-connected/`; the original exports in `data/floods/` are not changed.
+
+The cleanup uses a 5-pixel (about 100 m) morphological closing radius and removes very small isolated components (less than 1% of an event mask, with a 64-pixel minimum). It is a display cleanup of the existing raster detections, not new satellite evidence or a hydrological model; truly separate flood areas remain separate. The flood PNGs are local, but the OpenStreetMap basemap still needs internet. The May 2010 offline raster is unverified: the current Earth Engine summary reports no clear observations, so its area and impact figures are left blank rather than presented as zero.
 
 If a link shows "Computation timed out" or an error, follow the steps at the top of section 4 in `export_maps.js`. They save the results as Earth Engine assets first, which makes the links fast.
 
+If you change the flood-detection logic, make the same change in all three Earth Engine scripts (`flood_app.js`, `flood_analysis.js` and `export_maps.js`). Then rerun the map export and the analysis, replace the original PNG maps in `data/floods/`, rerun the cleanup script, and replace the CSV results here so the displayed areas match the maps.
+
 To show the live Earth Engine App instead of the images, set `"map_mode": "app"` in `data/events.json`.
+
+The Map page also links to `connectivity-test.html`, which embeds the configured Earth Engine App without replacing the static image map. In that page, select event 3 (May 2010) to inspect the live result. The current App displays only the final flood layer and area; it does not expose raw candidates or rejected disconnected pixels, so a zero area does not identify whether detection or connectivity filtering removed the candidates.
 
 ## 1b. Update the Earth Engine App (optional, for the "live app" link)
 

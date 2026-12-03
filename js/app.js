@@ -71,6 +71,24 @@
       'It can take a few seconds to calculate each flood.</p>';
   }
 
+  function startConnectivityTest() {
+    var frame = $('#connectivity-test-app');
+    if (!frame) return;
+    var status = $('#connectivity-test-status');
+    var link = $('#connectivity-test-open');
+    if (!state.appUrl) {
+      if (status) status.textContent = 'No Earth Engine App URL is configured in data/events.json.';
+      return;
+    }
+    frame.src = state.appUrl;
+    frame.hidden = false;
+    if (link) {
+      link.href = state.appUrl;
+      link.hidden = false;
+    }
+    if (status) status.textContent = 'Choose event 3 (May 2010) in the app to check the current result.';
+  }
+
   function initLeafletMap() {
     map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.5 });
     map.fitBounds(STUDY_AREA, { padding: [10, 10] });
@@ -296,7 +314,9 @@
         '<button type="button" class="im-btn" id="im-next" aria-label="Later flood">▶</button>' +
       '</div>' +
       '<label class="toggle im-ghost"><input type="checkbox" id="im-ghost"><span>Also show earlier floods, faded, to see how the flooded area changes</span></label>' +
-      (state.appUrl ? '<p class="app-note">Want to explore the raw calculation? <a href="' + esc(state.appUrl) + '" target="_blank" rel="noopener">Open our live Earth Engine App</a> (slower).</p>' : '');
+      '<p class="app-note">Flood layers are local PNGs (the basemap still uses online tiles). Masks are cleaned for display with a roughly 100 m closing radius and small isolated components removed. This does not add flood evidence; genuinely separate areas remain separate. May 2010 is unverified because its Earth Engine summary reports no clear observations.' +
+        (state.appUrl ? ' <a href="' + esc(state.appUrl) + '" target="_blank" rel="noopener">Open the live Earth Engine App</a>.' : '') +
+      '</p>';
 
     // Year labels under the slider
     $('#im-ticks').innerHTML = state.events.map(function (ev, i) {
@@ -307,9 +327,9 @@
     // Map with a quiet base map so the blue stands out
     map = L.map('map', { scrollWheelZoom: false, zoomSnap: 0.5, minZoom: 10, maxZoom: 17 });
     map.fitBounds(STUDY_AREA, { padding: [6, 6] });
-    var light = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    var light = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
@@ -381,6 +401,85 @@
       if (w >= 0) start = w;
     }
     setImageIndex(start);
+  }
+
+  function startComparePage(cfg) {
+    if (!window.L) {
+      showStatus('The map library did not load, so the side-by-side comparisons cannot be displayed.');
+      return;
+    }
+    var publishedFolder = (cfg.source_maps_folder || 'data/floods').replace(/\/$/, '');
+    var localFolder = (cfg.maps_folder || 'data/floods-connected').replace(/\/$/, '');
+    var bounds = L.latLngBounds(STUDY_AREA);
+    var events = state.events.slice().reverse();
+    $('#compare-count').textContent = 'Showing ' + events.length + ' mapped flood events.';
+    $('#compare-grid').innerHTML = events.map(function (ev) {
+      var eventId = esc(ev.id);
+      var eventName = esc(ev.name);
+      var period = esc(evPeriod(ev));
+      var provisionalNote = ev.id === '2010-05'
+        ? '<p class="compare-provisional">Provisional: the Earth Engine summary reports no clear observations.</p>'
+        : '';
+      return '<article class="compare-event" data-event-id="' + eventId + '">' +
+        '<header class="compare-event-head">' +
+          '<div><h2>' + eventName + '</h2><p>' + period + '</p></div>' +
+          '<span class="badge' + (isMajor(ev) ? ' major' : '') + '">' + esc(ev.severity) + '</span>' +
+        '</header>' +
+        '<div class="compare-pair">' +
+          '<section class="compare-panel"><h3>Published website · original mask</h3>' +
+            '<div class="compare-map" id="compare-published-' + eventId + '" role="img" aria-label="Published website map for ' + eventName + '"></div></section>' +
+          '<section class="compare-panel"><h3>Your local website · cleaned mask</h3>' +
+            '<div class="compare-map" id="compare-local-' + eventId + '" role="img" aria-label="Locally cleaned map for ' + eventName + '"></div></section>' +
+        '</div>' +
+        '<div class="compare-links">' +
+          '<a href="https://savithik.github.io/kelani-flood-map/map.html?event=' + encodeURIComponent(ev.id) + '" target="_blank" rel="noopener">Open published map →</a>' +
+          '<a href="map.html?event=' + encodeURIComponent(ev.id) + '">Open local map →</a>' +
+        '</div>' + provisionalNote +
+      '</article>';
+    }).join('');
+
+    function comparisonMap(elementId, floodImage, eventName) {
+      var comparison = L.map(elementId, {
+        scrollWheelZoom: false,
+        dragging: false,
+        doubleClickZoom: false,
+        touchZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        zoomControl: false,
+        attributionControl: false
+      });
+      comparison.fitBounds(bounds, { padding: [6, 6] });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(comparison);
+      L.imageOverlay(floodImage, bounds, { opacity: 0.9, interactive: false })
+        .on('error', function () { showStatus('Could not load the flood image for ' + esc(eventName) + ': ' + esc(floodImage)); })
+        .addTo(comparison);
+      L.imageOverlay(localFolder + '/river.png', bounds, { opacity: 1, interactive: false }).addTo(comparison);
+    }
+
+    function initializeEventMaps(card) {
+      if (card.getAttribute('data-maps-ready') === 'true') return;
+      card.setAttribute('data-maps-ready', 'true');
+      var ev = findEvent(card.getAttribute('data-event-id'));
+      if (!ev) return;
+      var file = encodeURIComponent(ev.id) + '.png';
+      comparisonMap('compare-published-' + ev.id, publishedFolder + '/' + file, ev.name);
+      comparisonMap('compare-local-' + ev.id, localFolder + '/' + file, ev.name);
+    }
+
+    var cards = document.querySelectorAll('.compare-event');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          initializeEventMaps(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '300px 0px' });
+      Array.prototype.forEach.call(cards, function (card) { observer.observe(card); });
+    } else {
+      Array.prototype.forEach.call(cards, initializeEventMaps);
+    }
   }
 
   function step(d) {
@@ -575,7 +674,7 @@
     });
   }
   function loadCSV(url) {
-    return fetch(url).then(function (res) {
+    return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error(res.status + ' ' + url);
       return res.text();
     }).then(parseCSV).catch(function () { return null; });
@@ -775,7 +874,7 @@
   }
 
   // ---------- Start ----------
-  var needsData = $('#stats') || $('#map') || $('#timeline') || $('#chart') || $('#analysis-body');
+  var needsData = $('#stats') || $('#map') || $('#compare-grid') || $('#timeline') || $('#chart') || $('#analysis-body') || $('#connectivity-test-app');
   if (!needsData) return;
 
   loadJSON('data/events.json').then(function (cfg) {
@@ -784,6 +883,14 @@
     state.events = (cfg.events || []).slice()
       .sort(function (a, b) { return a.start.localeCompare(b.start); })
       .map(function (ev, i) { ev.color = ev.color || PALETTE[i % PALETTE.length]; return ev; });
+    if ($('#connectivity-test-app')) {
+      startConnectivityTest();
+      return;
+    }
+    if ($('#compare-grid')) {
+      startComparePage(cfg);
+      return;
+    }
     if ($('#map')) startMapPage(cfg);
     return loadResults().then(function (res) {
       if ($('#stats')) renderStats();

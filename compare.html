@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare flood maps: Kelani Flood Map</title>
+<meta name="description" content="Compare original and locally cleaned flood maps for every mapped Kelani River flood event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">kelani<small>flood map</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="map.html">Map</a>
+      <a href="compare.html" aria-current="page">Compare</a>
+      <a href="events.html">Events</a>
+      <a href="trends.html">Trends</a>
+      <a href="analysis.html">Analysis</a>
+      <a href="method.html">Method</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<section class="hero small">
+  <img class="hero-art" src="img/hero-small.webp" alt="">
+  <div class="wrap">
+    <span class="dash"></span>
+    <h1>Compare all events, side by side</h1>
+    <p>For each mapped flood, compare the published website's original mask with the locally cleaned version.</p>
+  </div>
+</section>
+<main>
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Every flood event</h2>
+      <p>Each pair uses the same study area, scale and OpenStreetMap basemap. The left panel uses the original PNG from the published site; the right uses the locally cleaned PNG.</p>
+    </div>
+    <p id="compare-count" class="compare-count" aria-live="polite"></p>
+    <div class="compare-events" id="compare-grid" aria-label="Published and local flood map comparisons"></div>
+    <p class="note">These are comparisons of the original exported masks and local display cleanup, not new satellite detections or a hydrological model. May 2010 is provisional because its Earth Engine summary reports no clear observations. Basemap tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+    <p id="data-status" class="data-status" hidden></p>
+    <div class="next">
+      <a class="pill-btn ghost" href="map.html">Open the interactive map <span class="plus">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">kelani<small>flood map</small></a>
+      <p>Kelani Flood Map · 2026</p>
+      <p>Flood areas are estimates from satellite images. In an emergency, follow the Disaster Management Centre (hotline 117).</p>
+    </div>
+    <nav><a href="index.html">Home</a> <a href="map.html">Map</a> <a href="compare.html">Compare</a> <a href="events.html">Events</a> <a href="trends.html">Trends</a> <a href="analysis.html">Analysis</a> <a href="method.html">Method</a> <a href="about.html">About</a></nav>
+  </div>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

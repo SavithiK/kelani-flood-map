@@ -43,7 +43,7 @@
       <li><div><h3>Collect</h3><p>In Google Earth Engine we loaded satellite images of the lower Kelani basin for a dry period before each flood and for the days around its peak: Landsat images for the 2008 and 2010 floods, and Sentinel-1 radar images from 2014 onwards. Radar sees through cloud, which usually covers the sky during floods.</p></div></li>
       <li><div><h3>Clean</h3><p>We removed cloudy parts of the Landsat images and smoothed the grainy radar images before looking for water.</p></div></li>
       <li><div><h3>Detect water</h3><p>In Landsat images we used a water index, a formula on the colour bands that makes water stand out. In radar images, calm water looks very dark, so pixels below a darkness threshold were marked as water.</p></div></li>
-      <li><div><h3>Isolate the flood</h3><p>We removed water that was already there before the flood, and permanent rivers and lakes from the JRC Global Surface Water dataset. What remains is flood water.</p></div></li>
+      <li><div><h3>Isolate the flood</h3><p>We compare water before and during each event only where both satellite composites have valid observations. We then retain detected water connected to mapped permanent rivers or lakes, and remove tiny pixel clusters. This reduces isolated false detections but can omit real flooding that is disconnected from the mapped water network.</p></div></li>
       <li><div><h3>Summarise</h3><p>We measured the flooded area of each event and added the event maps together to show how often each place flooded.</p></div></li>
     </ol>
     <div class="two-col">
