@@ -310,11 +310,11 @@
     var light = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
       maxZoom: 19, subdomains: 'abcd',
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    }).addTo(map);
+    });
     var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'
-    });
-    L.control.layers({ 'Light map': light, 'Satellite': satellite }, null, { position: 'topright' }).addTo(map);
+    }).addTo(map);
+    L.control.layers({ 'Satellite': satellite, 'Light map': light}, null, { position: 'topright' }).addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
     map.on('click', function () { map.scrollWheelZoom.enable(); });
     map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
